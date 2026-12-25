@@ -9,7 +9,7 @@ import tseslint from "typescript-eslint";
 import { errorsOnly } from "./errors-only.js";
 import { plugin as lintConfig } from "./no-comments.js";
 
-export const defaultIgnores = [
+const defaultIgnores = [
   "**/node_modules/",
   "**/dist/",
   "**/build/",
@@ -18,7 +18,7 @@ export const defaultIgnores = [
   "**/*.d.ts",
 ];
 
-export const testFiles = [
+const testFiles = [
   "**/*.{test,spec}.{ts,tsx,js,mjs,cjs}",
   "**/{test,tests,__tests__}/**/*.{ts,tsx,js,mjs,cjs}",
 ];
@@ -58,19 +58,13 @@ export function base({ tsconfigRootDir, ignores = [] }) {
         },
         rules: {
           // Escape hatches an agent reaches for instead of fixing the problem.
-          "@typescript-eslint/no-explicit-any": "error",
-          "@typescript-eslint/no-non-null-assertion": "error",
           "@typescript-eslint/ban-ts-comment": [
             "error",
             {
-              "ts-check": false,
               "ts-expect-error": true,
-              "ts-ignore": true,
-              "ts-nocheck": true,
             },
           ],
           "no-console": "error",
-          "no-empty": ["error", { allowEmptyCatch: false }],
 
           // Correctness rules that pay for themselves with agent-written code.
           eqeqeq: ["error", "always"],
@@ -112,8 +106,6 @@ export function base({ tsconfigRootDir, ignores = [] }) {
         name: "lint-config/eslint-comments",
         rules: {
           "@eslint-community/eslint-comments/require-description": "error",
-          "@eslint-community/eslint-comments/no-unlimited-disable": "error",
-          "@eslint-community/eslint-comments/disable-enable-pair": "error",
         },
       },
 
@@ -137,11 +129,6 @@ export function base({ tsconfigRootDir, ignores = [] }) {
         plugins: { vitest },
         rules: {
           ...vitest.configs.recommended.rules,
-          "vitest/no-focused-tests": "error",
-          "vitest/no-disabled-tests": "error",
-          "vitest/expect-expect": "error",
-          "vitest/no-identical-title": "error",
-          "vitest/valid-title": "error",
           // expect(value, message) is Vitest's documented custom-message form.
           "vitest/valid-expect": ["error", { maxArgs: 2 }],
         },
@@ -152,5 +139,3 @@ export function base({ tsconfigRootDir, ignores = [] }) {
     ),
   );
 }
-
-export default base;

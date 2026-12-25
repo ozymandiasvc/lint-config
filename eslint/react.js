@@ -1,11 +1,10 @@
-// React layer. Add after base(): [...base({...}), ...react()].
 import eslintReact from "@eslint-react/eslint-plugin";
 import { defineConfig } from "eslint/config";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import { errorsOnly } from "./errors-only.js";
 
-export const reactFiles = ["**/*.{tsx,jsx}"];
+const reactFiles = ["**/*.{tsx,jsx}"];
 
 const effectMessage =
   "Effects are banned: they cause extra renders, stale state and race conditions. " +
@@ -68,5 +67,3 @@ export function react({ files = reactFiles } = {}) {
     }),
   ]);
 }
-
-export default react;
