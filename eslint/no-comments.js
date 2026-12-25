@@ -30,7 +30,7 @@ function isAllowed(comment, filename) {
   );
 }
 
-export const noComments = {
+const noComments = {
   meta: {
     type: "suggestion",
     docs: { description: "Ban comments; say it in names, types and tests." },

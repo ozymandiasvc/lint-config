@@ -18,5 +18,3 @@ export function next(options = {}) {
     }),
   );
 }
-
-export default next;

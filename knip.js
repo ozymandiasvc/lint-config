@@ -6,21 +6,6 @@
 /** @type {import("knip").KnipConfig} */
 const config = {
   ignoreExportsUsedInFile: true,
-  rules: {
-    files: "error",
-    dependencies: "error",
-    devDependencies: "error",
-    optionalPeerDependencies: "error",
-    unlisted: "error",
-    binaries: "error",
-    unresolved: "error",
-    exports: "error",
-    types: "error",
-    nsExports: "error",
-    nsTypes: "error",
-    duplicates: "error",
-    enumMembers: "error",
-  },
 };
 
 export default config;
