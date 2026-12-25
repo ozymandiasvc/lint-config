@@ -1,12 +1,12 @@
 # lint-config
 
-The shared lint baseline for my TypeScript repos. Its job is to constrain AI coding
-agents: every rule is an error, the usual escape hatches are banned, and every repo
-exposes one `check` command that agents, the command-center hooks and the pre-push hook all run.
+The shared lint baseline for my TypeScript repos. It exists to keep AI coding agents in
+line: every rule is an error, the usual escape hatches are banned, and every repo exposes
+one `check` command. Agents, the [prometheus](https://github.com/ozymandiasvc/prometheus)
+hooks and the pre-push hook all run that same command.
 
-The `lint-baseline` skill in [command-center](https://github.com/ozymandiasvc/command-center)
-onboards a repo (mode **add**) and moves it to a new version (mode **update**). Use the
-skill rather than wiring things by hand.
+To put a repo on the baseline (mode **add**) or move it to a newer version (mode
+**update**), run the `/lint-baseline` skill from prometheus instead of wiring files by hand.
 
 ## What it exports
 
